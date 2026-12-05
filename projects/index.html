@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Applications, cloud infrastructure, and security-focused engineering work.">
+    <title>Projects | Santiago Cloud</title>
+    <link rel="stylesheet" href="../portfolio.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="topbar">
+      <div class="container nav">
+        <a class="brand" href="../">Santiago Cloud</a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="../">Home</a>
+          <a href="../projects/" aria-current="page">Projects</a>
+          <a href="../technical-articles/">Technical Articles</a>
+          <a href="../certifications/">Certifications</a>
+          <a href="../about/">About</a>
+          <a href="../resume/">Résumé</a>
+          <a href="../contact/">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="container page">
+      <header>
+        <h1>Projects</h1>
+        <p>Applications, cloud infrastructure, and security-focused engineering work.</p>
+      </header>
+      <article id="pixelflow" class="preview-panel">
+        <h2>PixelFlow</h2>
+        <p>Planned flagship project</p>
+        <p>PixelFlow is designed for people who want to share a photo album with a small group and control who can open it. The first release will support accounts, photo uploads, private albums, and share links that album owners can revoke.</p>
+        <h3>First release</h3>
+        <ul>
+          <li>Create an album, upload photos, and view thumbnails on a phone or desktop.</li>
+          <li>Share a read-only album link and revoke it when access should end.</li>
+          <li>Delete individual photos or an entire album.</li>
+        </ul>
+        <h3>Engineering scope</h3>
+        <p>Use private object storage, validate uploads, strip location metadata from shared images, and enforce access checks on each request. Verify that one account cannot read another account’s private albums and that revoked links stop granting access. Use infrastructure as code and measure upload failures, storage costs, and album load times during a small beta.</p>
+      </article>
+      <section>
+        <h2>More projects</h2>
+        <div class="cards-grid">
+          <article id="website-infrastructure" class="section-card">
+            <h3>Cloud Website Infrastructure</h3>
+            <p>Terraform source for a cloud-hosted static website.</p>
+            <a class="card-link" href="https://github.com/SantiagoV6/cloud-static-website-iac">View Terraform repository</a>
+          </article>
+          <article id="ticket-tracker" class="section-card">
+            <h3>IT Pit Crew Tracker</h3>
+            <p>Manage tickets and standard operating procedures. The tracker saves records in your browser.</p>
+            <a class="card-link" href="../apps/ticket-tracker/">Open IT Pit Crew Tracker</a>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="container">© 2026 Santiago Cloud</div>
+    </footer>
+  </body>
+</html>
