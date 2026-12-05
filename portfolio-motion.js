@@ -11,3 +11,44 @@ if ("IntersectionObserver" in window && !motionPreference.matches) {
 
   document.querySelectorAll("[data-reveal]").forEach(artifact => revealObserver.observe(artifact));
 }
+
+const accents = document.createElement("div");
+accents.className = "corner-accents";
+accents.setAttribute("aria-hidden", "true");
+accents.innerHTML = `
+  <div class="corner-cloud">
+    <span class="cloud-body"></span>
+    <span class="cloud-particles"><i></i><i></i><i></i></span>
+  </div>
+  <div class="corner-server">
+    <span class="server-row"><i></i><i></i></span>
+    <span class="server-row"><i></i><i></i></span>
+    <span class="server-row"><i></i><i></i></span>
+  </div>
+`;
+document.body.append(accents);
+
+let scrollFrame = 0;
+
+function updateAccents() {
+  scrollFrame = 0;
+  if (motionPreference.matches) return;
+
+  const page = document.scrollingElement;
+  const maxScroll = page.scrollHeight - page.clientHeight;
+  const progress = maxScroll > 0 ? Math.min(1, Math.max(0, page.scrollTop / maxScroll)) : 0;
+  accents.style.setProperty("--server-aura", String(0.45 + 0.55 * progress));
+
+  for (const animation of accents.getAnimations({ subtree: true })) {
+    animation.updatePlaybackRate(1 + 1.4 * progress);
+  }
+}
+
+function requestAccentUpdate() {
+  if (!scrollFrame) scrollFrame = window.requestAnimationFrame(updateAccents);
+}
+
+window.addEventListener("scroll", requestAccentUpdate, { passive: true });
+window.addEventListener("resize", requestAccentUpdate);
+motionPreference.addEventListener("change", requestAccentUpdate);
+requestAccentUpdate();
