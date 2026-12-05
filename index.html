@@ -7,7 +7,7 @@
     <title>Santiago Cloud | Cloud Engineering &amp; Cybersecurity</title>
     <link rel="stylesheet" href="./portfolio.css">
   </head>
-  <body>
+  <body class="homepage">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="topbar">
       <div class="container nav">
@@ -27,6 +27,7 @@
       <section class="hero">
         <div class="container hero-grid">
           <div>
+            <img class="hero-portrait" src="./assets/santiago-portrait.jpg" width="448" height="448" alt="Portrait of Santiago">
             <h1>Cloud Engineering <span>&amp; Cybersecurity</span></h1>
             <p>I’m Santiago. My portfolio focuses on building cloud infrastructure, securing access, and making systems easier to operate.</p>
             <div class="hero-actions">
@@ -34,21 +35,75 @@
               <a class="btn btn-secondary" href="./resume/">View résumé</a>
             </div>
           </div>
-          <section class="preview-panel flagship">
-            <h2>PixelFlow</h2>
-            <p class="project-status">Planned flagship project</p>
-            <p>A photo-sharing app for making albums and sharing them with people you choose.</p>
-            <ol class="project-flow" data-reveal aria-label="Planned photo sharing flow">
-              <li>Upload photos</li>
-              <li>Create a private album</li>
-              <li>Share a revocable link</li>
-            </ol>
-            <a class="card-link" href="./projects/#pixelflow">Read the PixelFlow plan</a>
+          <section class="aws-globe" aria-labelledby="aws-globe-title">
+            <h2 id="aws-globe-title">AWS Regions around the world</h2>
+            <div class="globe-map">
+              <canvas width="560" height="454" aria-hidden="true"></canvas>
+            </div>
+            <div class="globe-controls">
+              <label for="aws-region">Explore a Region</label>
+              <select id="aws-region">
+                  <option value="" selected disabled>Choose a Region</option>
+                  <option value="us-east-1" data-name="US East (N. Virginia)" data-country="United States" data-lat="39" data-lon="-77.5">US East (N. Virginia) · United States · us-east-1</option>
+                  <option value="us-east-2" data-name="US East (Ohio)" data-country="United States" data-lat="40" data-lon="-83">US East (Ohio) · United States · us-east-2</option>
+                  <option value="us-west-1" data-name="US West (N. California)" data-country="United States" data-lat="37.4" data-lon="-121.9">US West (N. California) · United States · us-west-1</option>
+                  <option value="us-west-2" data-name="US West (Oregon)" data-country="United States" data-lat="45.8" data-lon="-119.7">US West (Oregon) · United States · us-west-2</option>
+                  <option value="us-gov-east-1" data-name="AWS GovCloud (US-East)" data-country="United States" data-lat="37.5" data-lon="-78.6">AWS GovCloud (US-East) · United States · us-gov-east-1</option>
+                  <option value="us-gov-west-1" data-name="AWS GovCloud (US-West)" data-country="United States" data-lat="44.7" data-lon="-121.2">AWS GovCloud (US-West) · United States · us-gov-west-1</option>
+                  <option value="ca-central-1" data-name="Canada (Central)" data-country="Canada" data-lat="45.5" data-lon="-73.6">Canada (Central) · Canada · ca-central-1</option>
+                  <option value="ca-west-1" data-name="Canada West (Calgary)" data-country="Canada" data-lat="51" data-lon="-114">Canada West (Calgary) · Canada · ca-west-1</option>
+                  <option value="mx-central-1" data-name="Mexico (Central)" data-country="Mexico" data-lat="20.6" data-lon="-100.4">Mexico (Central) · Mexico · mx-central-1</option>
+                  <option value="sa-east-1" data-name="South America (São Paulo)" data-country="Brazil" data-lat="-23.55" data-lon="-46.63">South America (São Paulo) · Brazil · sa-east-1</option>
+                  <option value="af-south-1" data-name="Africa (Cape Town)" data-country="South Africa" data-lat="-33.92" data-lon="18.42">Africa (Cape Town) · South Africa · af-south-1</option>
+                  <option value="eu-central-1" data-name="Europe (Frankfurt)" data-country="Germany" data-lat="50.11" data-lon="8.68">Europe (Frankfurt) · Germany · eu-central-1</option>
+                  <option value="eu-central-2" data-name="Europe (Zurich)" data-country="Switzerland" data-lat="47.38" data-lon="8.54">Europe (Zurich) · Switzerland · eu-central-2</option>
+                  <option value="eu-north-1" data-name="Europe (Stockholm)" data-country="Sweden" data-lat="59.33" data-lon="18.07">Europe (Stockholm) · Sweden · eu-north-1</option>
+                  <option value="eu-south-1" data-name="Europe (Milan)" data-country="Italy" data-lat="45.46" data-lon="9.19">Europe (Milan) · Italy · eu-south-1</option>
+                  <option value="eu-south-2" data-name="Europe (Spain)" data-country="Spain" data-lat="41.65" data-lon="-0.88">Europe (Spain) · Spain · eu-south-2</option>
+                  <option value="eu-west-1" data-name="Europe (Ireland)" data-country="Ireland" data-lat="53.35" data-lon="-6.26">Europe (Ireland) · Ireland · eu-west-1</option>
+                  <option value="eu-west-2" data-name="Europe (London)" data-country="United Kingdom" data-lat="51.51" data-lon="-0.13">Europe (London) · United Kingdom · eu-west-2</option>
+                  <option value="eu-west-3" data-name="Europe (Paris)" data-country="France" data-lat="48.86" data-lon="2.35">Europe (Paris) · France · eu-west-3</option>
+                  <option value="eusc-de-east-1" data-name="AWS European Sovereign Cloud (Brandenburg)" data-country="Germany" data-lat="52.4" data-lon="13.1">AWS European Sovereign Cloud (Brandenburg) · Germany · eusc-de-east-1</option>
+                  <option value="il-central-1" data-name="Israel (Tel Aviv)" data-country="Israel" data-lat="32.08" data-lon="34.78">Israel (Tel Aviv) · Israel · il-central-1</option>
+                  <option value="me-central-1" data-name="Middle East (UAE)" data-country="United Arab Emirates" data-lat="24.45" data-lon="54.38">Middle East (UAE) · United Arab Emirates · me-central-1</option>
+                  <option value="me-south-1" data-name="Middle East (Bahrain)" data-country="Bahrain" data-lat="26.23" data-lon="50.58">Middle East (Bahrain) · Bahrain · me-south-1</option>
+                  <option value="ap-east-1" data-name="Asia Pacific (Hong Kong)" data-country="Hong Kong" data-lat="22.32" data-lon="114.17">Asia Pacific (Hong Kong) · Hong Kong · ap-east-1</option>
+                  <option value="ap-east-2" data-name="Asia Pacific (Taipei)" data-country="Taiwan" data-lat="25.04" data-lon="121.56">Asia Pacific (Taipei) · Taiwan · ap-east-2</option>
+                  <option value="ap-northeast-1" data-name="Asia Pacific (Tokyo)" data-country="Japan" data-lat="35.68" data-lon="139.69">Asia Pacific (Tokyo) · Japan · ap-northeast-1</option>
+                  <option value="ap-northeast-2" data-name="Asia Pacific (Seoul)" data-country="South Korea" data-lat="37.57" data-lon="126.98">Asia Pacific (Seoul) · South Korea · ap-northeast-2</option>
+                  <option value="ap-northeast-3" data-name="Asia Pacific (Osaka)" data-country="Japan" data-lat="34.69" data-lon="135.50">Asia Pacific (Osaka) · Japan · ap-northeast-3</option>
+                  <option value="ap-south-1" data-name="Asia Pacific (Mumbai)" data-country="India" data-lat="19.08" data-lon="72.88">Asia Pacific (Mumbai) · India · ap-south-1</option>
+                  <option value="ap-south-2" data-name="Asia Pacific (Hyderabad)" data-country="India" data-lat="17.39" data-lon="78.49">Asia Pacific (Hyderabad) · India · ap-south-2</option>
+                  <option value="ap-southeast-1" data-name="Asia Pacific (Singapore)" data-country="Singapore" data-lat="1.35" data-lon="103.82">Asia Pacific (Singapore) · Singapore · ap-southeast-1</option>
+                  <option value="ap-southeast-2" data-name="Asia Pacific (Sydney)" data-country="Australia" data-lat="-33.87" data-lon="151.21">Asia Pacific (Sydney) · Australia · ap-southeast-2</option>
+                  <option value="ap-southeast-3" data-name="Asia Pacific (Jakarta)" data-country="Indonesia" data-lat="-6.17" data-lon="106.85">Asia Pacific (Jakarta) · Indonesia · ap-southeast-3</option>
+                  <option value="ap-southeast-4" data-name="Asia Pacific (Melbourne)" data-country="Australia" data-lat="-37.81" data-lon="144.96">Asia Pacific (Melbourne) · Australia · ap-southeast-4</option>
+                  <option value="ap-southeast-5" data-name="Asia Pacific (Malaysia)" data-country="Malaysia" data-lat="3.14" data-lon="101.69">Asia Pacific (Malaysia) · Malaysia · ap-southeast-5</option>
+                  <option value="ap-southeast-6" data-name="Asia Pacific (New Zealand)" data-country="New Zealand" data-lat="-36.85" data-lon="174.76">Asia Pacific (New Zealand) · New Zealand · ap-southeast-6</option>
+                  <option value="ap-southeast-7" data-name="Asia Pacific (Thailand)" data-country="Thailand" data-lat="13.76" data-lon="100.50">Asia Pacific (Thailand) · Thailand · ap-southeast-7</option>
+                  <option value="cn-north-1" data-name="China (Beijing)" data-country="China" data-lat="39.9" data-lon="116.4">China (Beijing) · China · cn-north-1</option>
+                  <option value="cn-northwest-1" data-name="China (Ningxia)" data-country="China" data-lat="37.5" data-lon="105.2">China (Ningxia) · China · cn-northwest-1</option>
+              </select>
+              <button type="button" class="globe-toggle" hidden>Pause rotation</button>
+            </div>
+            <div class="globe-selection" aria-live="polite" hidden></div>
+            <p class="globe-source">Hotspots show approximate Region locations. <a href="https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html">AWS Region reference</a> · <a href="https://www.naturalearthdata.com/">Natural Earth map data</a></p>
           </section>
         </div>
       </section>
       <section class="featured">
         <div class="container">
+        <section class="preview-panel flagship">
+          <h2>PixelFlow</h2>
+          <p class="project-status">Planned flagship project</p>
+          <p>A photo-sharing app for making albums and sharing them with people you choose.</p>
+          <ol class="project-flow" data-reveal aria-label="Planned photo sharing flow">
+            <li>Upload photos</li>
+            <li>Create a private album</li>
+            <li>Share a revocable link</li>
+          </ol>
+          <a class="card-link" href="./projects/#pixelflow">Read the PixelFlow plan</a>
+        </section>
           <h2>More projects</h2>
           <div class="cards-grid">
             <article class="section-card infrastructure-card">
@@ -77,5 +132,6 @@
       <div class="container">© 2026 Santiago Cloud</div>
     </footer>
     <script src="./portfolio-motion.js" defer></script>
+    <script src="./aws-globe.js" defer></script>
   </body>
 </html>
