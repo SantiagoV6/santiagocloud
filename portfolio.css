@@ -384,7 +384,7 @@ h2, h3 {
   }
 }
 
-.page article[id] {
+.page :is(article[id], #pixelflow) {
   scroll-margin-top: 120px;
 }
 
@@ -409,7 +409,7 @@ footer {
     position: relative;
   }
 
-  .page article[id] {
+  .page :is(article[id], #pixelflow) {
     scroll-margin-top: 16px;
   }
 
