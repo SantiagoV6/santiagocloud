@@ -28,10 +28,18 @@
         <h1>Projects</h1>
         <p>Applications, cloud infrastructure, and security-focused engineering work.</p>
       </header>
-      <article id="pixelflow" class="preview-panel">
+      <article id="pixelflow" class="preview-panel flagship">
         <h2>PixelFlow</h2>
-        <p>Planned flagship project</p>
+        <p class="project-status">Planned flagship project</p>
         <p>PixelFlow is designed for people who want to share a photo album with a small group and control who can open it. The first release will support accounts, photo uploads, private albums, and share links that album owners can revoke.</p>
+        <figure class="flow-figure" data-reveal>
+          <figcaption>Planned photo sharing flow</figcaption>
+          <ol class="project-flow">
+            <li><strong>Upload photos</strong><small>Validate files and remove location data.</small></li>
+            <li><strong>Store a private album</strong><small>Keep images in private object storage.</small></li>
+            <li><strong>Share a read-only link</strong><small>Check access on every request and support revocation.</small></li>
+          </ol>
+        </figure>
         <h3>First release</h3>
         <ul>
           <li>Create an album, upload photos, and view thumbnails on a phone or desktop.</li>
@@ -44,14 +52,22 @@
       <section>
         <h2>More projects</h2>
         <div class="cards-grid">
-          <article id="website-infrastructure" class="section-card">
+          <article id="website-infrastructure" class="section-card infrastructure-card">
             <h3>Cloud Website Infrastructure</h3>
             <p>Terraform source for a cloud-hosted static website.</p>
+            <figure class="project-artifact" data-reveal>
+              <figcaption>Infrastructure workflow</figcaption>
+              <ol><li>Terraform source</li><li>Cloud resources</li><li>Static site</li></ol>
+            </figure>
             <a class="card-link" href="https://github.com/SantiagoV6/cloud-static-website-iac">View Terraform repository</a>
           </article>
-          <article id="ticket-tracker" class="section-card">
+          <article id="ticket-tracker" class="section-card tracker-card">
             <h3>IT Pit Crew Tracker</h3>
             <p>Manage tickets and standard operating procedures. The tracker saves records in your browser.</p>
+            <figure class="project-artifact" data-reveal>
+              <figcaption>Ticket workflow</figcaption>
+              <ol><li>Create a ticket</li><li>Update status</li><li>Review records</li></ol>
+            </figure>
             <a class="card-link" href="../apps/ticket-tracker/">Open IT Pit Crew Tracker</a>
           </article>
         </div>
@@ -60,5 +76,6 @@
     <footer>
       <div class="container">© 2026 Santiago Cloud</div>
     </footer>
+    <script src="../portfolio-motion.js" defer></script>
   </body>
 </html>

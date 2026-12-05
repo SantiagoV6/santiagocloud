@@ -27,17 +27,22 @@
       <section class="hero">
         <div class="container hero-grid">
           <div>
-            <h1>Cloud Engineering &amp; Cybersecurity</h1>
+            <h1>Cloud Engineering <span>&amp; Cybersecurity</span></h1>
             <p>I’m Santiago. My portfolio focuses on building cloud infrastructure, securing access, and making systems easier to operate.</p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="./projects/">View projects</a>
               <a class="btn btn-secondary" href="./resume/">View résumé</a>
             </div>
           </div>
-          <section class="preview-panel">
+          <section class="preview-panel flagship">
             <h2>PixelFlow</h2>
-            <p>Planned flagship project</p>
+            <p class="project-status">Planned flagship project</p>
             <p>A photo-sharing app for making albums and sharing them with people you choose.</p>
+            <ol class="project-flow" data-reveal aria-label="Planned photo sharing flow">
+              <li>Upload photos</li>
+              <li>Create a private album</li>
+              <li>Share a revocable link</li>
+            </ol>
             <a class="card-link" href="./projects/#pixelflow">Read the PixelFlow plan</a>
           </section>
         </div>
@@ -46,14 +51,22 @@
         <div class="container">
           <h2>More projects</h2>
           <div class="cards-grid">
-            <article class="section-card">
+            <article class="section-card infrastructure-card">
               <h3>Cloud Website Infrastructure</h3>
               <p>Terraform source for a cloud-hosted static website.</p>
+              <figure class="project-artifact" data-reveal>
+                <figcaption>Infrastructure workflow</figcaption>
+                <ol><li>Terraform source</li><li>Cloud resources</li><li>Static site</li></ol>
+              </figure>
               <a class="card-link" href="./projects/#website-infrastructure">View infrastructure project</a>
             </article>
-            <article class="section-card">
+            <article class="section-card tracker-card">
               <h3>IT Pit Crew Tracker</h3>
               <p>A browser-based tool for managing IT tickets and standard operating procedures.</p>
+              <figure class="project-artifact" data-reveal>
+                <figcaption>Ticket workflow</figcaption>
+                <ol><li>Create a ticket</li><li>Update status</li><li>Review records</li></ol>
+              </figure>
               <a class="card-link" href="./projects/#ticket-tracker">View tracker project</a>
             </article>
           </div>
@@ -63,5 +76,6 @@
     <footer>
       <div class="container">© 2026 Santiago Cloud</div>
     </footer>
+    <script src="./portfolio-motion.js" defer></script>
   </body>
 </html>
