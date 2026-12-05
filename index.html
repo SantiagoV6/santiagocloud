@@ -24,22 +24,24 @@
       </div>
     </header>
     <main id="main">
-      <section class="hero">
+      <section class="hero aws-globe" aria-labelledby="home-title">
+        <div class="globe-map">
+          <canvas width="560" height="454" aria-hidden="true"></canvas>
+        </div>
         <div class="container hero-grid">
-          <div>
-            <img class="hero-portrait" src="./assets/santiago-portrait.jpg" width="448" height="448" alt="Portrait of Santiago">
-            <h1>Cloud Engineering <span>&amp; Cybersecurity</span></h1>
+          <div class="hero-copy">
+            <h1 id="home-title">Cloud Engineering <span>&amp; Cybersecurity</span></h1>
             <p>I’m Santiago. My portfolio focuses on building cloud infrastructure, securing access, and making systems easier to operate.</p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="./projects/">View projects</a>
               <a class="btn btn-secondary" href="./resume/">View résumé</a>
             </div>
           </div>
-          <section class="aws-globe" aria-labelledby="aws-globe-title">
+          <img class="hero-portrait" src="./assets/santiago-portrait.jpg" width="448" height="448" alt="Portrait of Santiago">
+        </div>
+        <div class="container globe-panel">
+          <section class="globe-panel-content" aria-labelledby="aws-globe-title">
             <h2 id="aws-globe-title">AWS Regions around the world</h2>
-            <div class="globe-map">
-              <canvas width="560" height="454" aria-hidden="true"></canvas>
-            </div>
             <div class="globe-controls">
               <label for="aws-region">Explore a Region</label>
               <select id="aws-region">
