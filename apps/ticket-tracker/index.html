@@ -4,29 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IT Pit Crew Tracker</title>
+  <link rel="stylesheet" href="../../theme.css">
   <style>
     :root {
-      --bg-base: #070709;
-      --panel-top: rgba(34, 34, 42, 0.55);
-      --panel-bot: rgba(12, 12, 16, 0.75);
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.12);
-      --text: #f4f4f5;
-      --muted: #a1a1aa;
-      --red: #e10600;
-      --red-deep: #9d0400;
-      --red-glow: rgba(225, 6, 0, 0.4);
-      --yellow: #ffb300;
-      --green: #00c853;
-      --gray: #71717a;
+      --bg-base: var(--bg);
+      --border-strong: var(--accent);
       --radius: 18px;
       --radius-sm: 12px;
-      --shadow-deep: 0 18px 48px rgba(0, 0, 0, 0.55);
-      --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.35);
-      /* Racing flag: true checkerboard (conic), used on .card::before */
-      --checker-cell: 11px;
-      --checker-black: #0a0a0c;
-      --checker-white: #f2f2f4;
+      --shadow-deep: 0 18px 48px rgb(0 0 0 / 28%);
+      --shadow-soft: 0 8px 32px rgb(0 0 0 / 20%);
     }
 
     * { box-sizing: border-box; }
@@ -37,11 +23,7 @@
       font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
       color: var(--text);
       background-color: var(--bg-base);
-      background-image:
-        radial-gradient(ellipse 100% 70% at 50% -15%, rgba(225, 6, 0, 0.18), transparent 52%),
-        radial-gradient(ellipse 55% 45% at 100% 30%, rgba(37, 99, 235, 0.08), transparent 50%),
-        radial-gradient(ellipse 50% 40% at 0% 85%, rgba(0, 200, 83, 0.07), transparent 48%),
-        linear-gradient(168deg, #0e0e12 0%, #070709 38%, #0a0a0f 72%, #08080c 100%);
+      background-image: none;
       background-attachment: fixed;
       -webkit-font-smoothing: antialiased;
     }
@@ -67,17 +49,8 @@
       bottom: 0;
       height: 3px;
       border-radius: 3px;
-      background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(225, 6, 0, 0.2) 12%,
-        var(--red) 28%,
-        var(--yellow) 52%,
-        var(--red) 76%,
-        rgba(225, 6, 0, 0.2) 88%,
-        transparent 100%
-      );
-      box-shadow: 0 0 24px rgba(225, 6, 0, 0.35);
+      background: var(--accent);
+      box-shadow: var(--shadow-soft);
     }
 
     .hero h1 {
@@ -87,11 +60,11 @@
       letter-spacing: -0.02em;
       font-weight: 800;
       line-height: 1.1;
-      background: linear-gradient(135deg, #ffffff 0%, #e4e4e7 45%, #fecaca 100%);
+      background: none;
       -webkit-background-clip: text;
       background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 2px 20px rgba(225, 6, 0, 0.2));
+      color: var(--text);
+      filter: none;
     }
 
     .hero p {
@@ -110,7 +83,7 @@
     }
 
     .tab-btn {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+      background: var(--panel);
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 999px;
@@ -127,10 +100,10 @@
     }
 
     .tab-btn.active {
-      background: linear-gradient(135deg, #ff3018 0%, var(--red) 42%, var(--red-deep) 100%);
-      border-color: rgba(255, 80, 60, 0.45);
-      box-shadow: 0 6px 28px var(--red-glow), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-      color: #fff;
+      background: var(--accent);
+      border-color: var(--border);
+      box-shadow: var(--shadow-soft);
+      color: var(--text);
     }
 
     .tab-panel { display: none; }
@@ -148,10 +121,10 @@
       border-radius: var(--radius);
       padding: 16px 16px 16px 18px;
       border: 1px solid var(--border);
-      background: linear-gradient(155deg, var(--panel-top) 0%, var(--panel-bot) 100%);
+      background: var(--panel);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      box-shadow: var(--shadow-soft);
       overflow: hidden;
     }
 
@@ -163,8 +136,8 @@
       bottom: 0;
       width: 4px;
       border-radius: 4px 0 0 4px;
-      background: linear-gradient(180deg, #ff5538 0%, var(--red) 40%, var(--red-deep) 100%);
-      box-shadow: 0 0 16px rgba(225, 6, 0, 0.45);
+      background: var(--accent);
+      box-shadow: var(--shadow-soft);
     }
 
     .stat-label {
@@ -180,10 +153,10 @@
       font-weight: 800;
       word-break: break-word;
       letter-spacing: -0.03em;
-      background: linear-gradient(180deg, #fff 0%, #d4d4d8 100%);
+      background: none;
       -webkit-background-clip: text;
       background-clip: text;
-      color: transparent;
+      color: var(--text);
     }
 
     .grid {
@@ -198,10 +171,10 @@
       position: relative;
       overflow: hidden;
       border: 1px solid var(--border);
-      background: linear-gradient(150deg, rgba(30, 30, 38, 0.72) 0%, rgba(14, 14, 20, 0.88) 100%);
+      background: var(--section);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      box-shadow: var(--shadow-deep), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      box-shadow: var(--shadow-soft);
     }
 
     .card::before {
@@ -211,13 +184,8 @@
       left: 0;
       right: 0;
       height: 16px;
-      background: repeating-conic-gradient(
-        var(--checker-black) 0% 25%,
-        var(--checker-white) 0% 50%
-      ) 0 0 / var(--checker-cell) var(--checker-cell);
-      box-shadow:
-        inset 0 -2px 0 rgba(225, 6, 0, 0.55),
-        0 2px 8px rgba(0, 0, 0, 0.35);
+      background: none;
+      box-shadow: var(--shadow-soft);
     }
 
     h2, h3 {
@@ -249,24 +217,22 @@
       padding: 12px 14px;
       font: inherit;
       border: 1px solid var(--border);
-      background: linear-gradient(180deg, rgba(8, 8, 12, 0.95) 0%, rgba(4, 4, 8, 0.98) 100%);
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+      background-color: var(--bg);
+      box-shadow: var(--shadow-soft);
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     input::placeholder,
     textarea::placeholder {
-      color: #71717a;
+      color: var(--muted);
     }
 
     input:focus,
     select:focus,
     textarea:focus {
       outline: none;
-      border-color: rgba(225, 6, 0, 0.45);
-      box-shadow:
-        inset 0 2px 6px rgba(0, 0, 0, 0.35),
-        0 0 0 3px rgba(225, 6, 0, 0.12);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-soft);
     }
 
     textarea {
@@ -275,21 +241,21 @@
     }
 
     button {
-      color: #fff;
+      color: var(--text);
       border: none;
       border-radius: var(--radius-sm);
       padding: 12px 16px;
       font-weight: 700;
       cursor: pointer;
-      background: linear-gradient(135deg, #ff2a12 0%, var(--red) 45%, var(--red-deep) 100%);
-      box-shadow: 0 4px 20px rgba(225, 6, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      background: var(--accent);
+      box-shadow: var(--shadow-soft);
       transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
     }
 
     button:hover:not(:disabled) {
       filter: brightness(1.06);
       transform: translateY(-1px);
-      box-shadow: 0 8px 28px rgba(225, 6, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      box-shadow: var(--shadow-soft);
     }
 
     button:active:not(:disabled) {
@@ -303,13 +269,13 @@
     }
 
     .btn-secondary {
-      background: linear-gradient(180deg, rgba(48, 48, 56, 0.95) 0%, rgba(28, 28, 34, 0.98) 100%);
+      background: var(--panel);
       border: 1px solid var(--border-strong);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 16px rgba(0, 0, 0, 0.25);
+      box-shadow: var(--shadow-soft);
     }
 
     .btn-secondary:hover:not(:disabled) {
-      border-color: rgba(255, 255, 255, 0.18);
+      border-color: var(--border);
       filter: brightness(1.08);
     }
 
@@ -332,10 +298,10 @@
       border-radius: var(--radius);
       padding: 16px;
       border: 1px solid var(--border);
-      background: linear-gradient(145deg, rgba(26, 26, 32, 0.75) 0%, rgba(10, 10, 14, 0.9) 100%);
+      background: var(--panel);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      box-shadow: var(--shadow-soft);
       position: relative;
       overflow: hidden;
     }
@@ -347,8 +313,8 @@
       top: 0;
       bottom: 0;
       width: 4px;
-      background: linear-gradient(180deg, #ff6b4a, var(--red) 50%, var(--red-deep));
-      box-shadow: 0 0 14px rgba(225, 6, 0, 0.35);
+      background: var(--accent);
+      box-shadow: var(--shadow-soft);
     }
 
     .ticket-title {
@@ -381,48 +347,48 @@
       font-weight: 800;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: #fff;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+      color: var(--text);
+      box-shadow: var(--shadow-soft);
     }
 
     .priority-high {
-      background: linear-gradient(135deg, #ff4028 0%, var(--red) 50%, var(--red-deep) 100%);
+      background: var(--panel);
     }
 
     .priority-medium {
-      background: linear-gradient(135deg, #ffd54f 0%, var(--yellow) 50%, #e6a200 100%);
-      color: #1a1008;
+      background: var(--panel);
+      color: var(--text);
     }
 
     .priority-low {
-      background: linear-gradient(135deg, #34e970 0%, var(--green) 50%, #009624 100%);
+      background: var(--panel);
     }
 
     .priority-custom {
-      background: linear-gradient(135deg, #71717a 0%, #52525b 50%, #3f3f46 100%);
+      background: var(--panel);
     }
 
     .status-open {
-      background: linear-gradient(135deg, #8b8b98 0%, var(--gray) 100%);
+      background: var(--panel);
     }
 
     .status-in-progress {
-      background: linear-gradient(135deg, #ffd54f 0%, var(--yellow) 50%, #e6a200 100%);
-      color: #1a1008;
+      background: var(--panel);
+      color: var(--text);
     }
 
     .status-resolved {
-      background: linear-gradient(135deg, #34e970 0%, var(--green) 50%, #009624 100%);
+      background: var(--panel);
     }
 
     .status-custom {
-      background: linear-gradient(135deg, #6366f1 0%, #4f46e5 50%, #4338ca 100%);
+      background: var(--panel);
     }
 
     .ticket p {
       margin: 0 0 14px;
       line-height: 1.55;
-      color: #d4d4d8;
+      color: var(--text);
     }
 
     .ticket-actions {
@@ -433,11 +399,11 @@
 
     .empty {
       color: var(--muted);
-      border: 1px dashed rgba(255, 255, 255, 0.12);
+      border: 1px dashed var(--border);
       border-radius: var(--radius);
       padding: 28px 20px;
       text-align: center;
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.03), transparent);
+      background: var(--section);
     }
 
     .analytics-grid {
@@ -451,10 +417,10 @@
       border-radius: var(--radius);
       padding: 18px;
       border: 1px solid var(--border);
-      background: linear-gradient(155deg, rgba(28, 28, 36, 0.7) 0%, rgba(12, 12, 18, 0.9) 100%);
+      background: var(--panel);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      box-shadow: var(--shadow-soft);
     }
 
     .chart-box canvas {
@@ -482,7 +448,7 @@
       height: 14px;
       border-radius: 4px;
       flex: 0 0 auto;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      box-shadow: var(--shadow-soft);
     }
 
     .table-wrap {
@@ -496,7 +462,7 @@
       border-radius: var(--radius-sm);
       overflow: hidden;
       border: 1px solid var(--border);
-      background: linear-gradient(180deg, rgba(24, 24, 30, 0.85) 0%, rgba(10, 10, 14, 0.95) 100%);
+      background: var(--section);
       box-shadow: var(--shadow-soft);
     }
 
@@ -504,7 +470,7 @@
     td {
       text-align: left;
       padding: 14px 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid var(--border);
     }
 
     th {
@@ -513,14 +479,14 @@
       font-size: 0.82rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      background: linear-gradient(180deg, rgba(225, 6, 0, 0.12), rgba(225, 6, 0, 0.03));
+      background: var(--panel);
     }
 
     td { color: var(--muted); }
 
     tbody tr:hover td {
-      background: rgba(255, 255, 255, 0.03);
-      color: #d4d4d8;
+      background: var(--border);
+      color: var(--text);
     }
 
     /* Glow only behind admin progress charts (bar + pie canvas areas) */
@@ -545,23 +511,11 @@
     }
 
     .chart-progress-glow--bar::before {
-      background: radial-gradient(
-        ellipse 92% 75% at 50% 92%,
-        rgba(225, 6, 0, 0.42) 0%,
-        rgba(225, 6, 0, 0.15) 42%,
-        rgba(255, 120, 80, 0.06) 58%,
-        transparent 72%
-      );
+      background: none;
     }
 
     .chart-progress-glow--pie::before {
-      background: radial-gradient(
-        circle at 50% 48%,
-        rgba(225, 6, 0, 0.28) 0%,
-        rgba(167, 139, 250, 0.18) 42%,
-        rgba(45, 127, 249, 0.08) 58%,
-        transparent 68%
-      );
+      background: none;
       filter: blur(24px);
     }
 
@@ -572,17 +526,11 @@
       border-radius: 14px;
       z-index: 0;
       pointer-events: none;
-      box-shadow:
-        inset 0 0 0 1px rgba(225, 6, 0, 0.12),
-        0 0 32px rgba(225, 6, 0, 0.15),
-        0 0 56px rgba(225, 6, 0, 0.08);
+      box-shadow: var(--shadow-soft);
     }
 
     .chart-progress-glow--pie::after {
-      box-shadow:
-        inset 0 0 0 1px rgba(255, 255, 255, 0.06),
-        0 0 28px rgba(167, 139, 250, 0.14),
-        0 0 48px rgba(225, 6, 0, 0.1);
+      box-shadow: var(--shadow-soft);
     }
 
     .chart-progress-glow canvas {
@@ -591,11 +539,11 @@
       display: block;
       width: 100%;
       height: 260px;
-      filter: drop-shadow(0 0 14px rgba(225, 6, 0, 0.22)) drop-shadow(0 8px 28px rgba(0, 0, 0, 0.55));
+      filter: none;
     }
 
     .chart-progress-glow--pie canvas {
-      filter: drop-shadow(0 0 12px rgba(167, 139, 250, 0.18)) drop-shadow(0 0 18px rgba(225, 6, 0, 0.12)) drop-shadow(0 8px 28px rgba(0, 0, 0, 0.55));
+      filter: none;
     }
 
     @media (max-width: 1100px) {
@@ -632,15 +580,13 @@
       border-radius: 999px;
       padding: 12px 18px;
       border: 1px solid var(--border);
-      background: linear-gradient(180deg, rgba(20, 20, 28, 0.95) 0%, rgba(10, 10, 16, 0.98) 100%);
-      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3), 0 4px 20px rgba(0, 0, 0, 0.2);
+      background-color: var(--bg);
+      box-shadow: var(--shadow-soft);
     }
 
     .search-bubble:focus {
-      border-color: rgba(225, 6, 0, 0.45);
-      box-shadow:
-        inset 0 2px 8px rgba(0, 0, 0, 0.3),
-        0 0 0 3px rgba(225, 6, 0, 0.12);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-soft);
     }
 
     .btn-icon-plus {
@@ -663,7 +609,7 @@
       padding: 16px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.12));
+      background: var(--section);
     }
 
     .sop-add-panel[hidden] {
@@ -690,8 +636,8 @@
       border-radius: var(--radius);
       padding: 16px 16px 16px 18px;
       border: 1px solid var(--border);
-      background: linear-gradient(145deg, rgba(26, 26, 32, 0.75) 0%, rgba(10, 10, 14, 0.9) 100%);
-      box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      background: var(--panel);
+      box-shadow: var(--shadow-soft);
       position: relative;
       overflow: hidden;
     }
@@ -703,8 +649,8 @@
       top: 0;
       bottom: 0;
       width: 4px;
-      background: linear-gradient(180deg, #5b8def, #2d7ff9 50%, #1a5fcc);
-      box-shadow: 0 0 14px rgba(45, 127, 249, 0.35);
+      background: var(--accent);
+      box-shadow: var(--shadow-soft);
     }
 
     .sop-item-main {
@@ -723,7 +669,7 @@
     .sop-item-body {
       margin: 0;
       line-height: 1.55;
-      color: #d4d4d8;
+      color: var(--text);
       font-size: 0.92rem;
       white-space: pre-wrap;
     }
@@ -775,7 +721,7 @@
       padding: 12px 14px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      background: linear-gradient(145deg, rgba(26, 26, 32, 0.6) 0%, rgba(10, 10, 14, 0.85) 100%);
+      background: var(--section);
     }
 
     .admin-option-label {
@@ -810,6 +756,18 @@
       font-size: 0.9rem;
       line-height: 1.5;
     }
+
+    button, .tab-btn.active { color: var(--bg); }
+    .tab-btn, .btn-secondary { color: var(--text); }
+    .tab-btn.active { color: var(--bg); }
+    select { padding-right: 2.25rem; }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .card::before { background: var(--border); }
+    .chart-progress-glow::before, .chart-progress-glow::after { display: none; }
+    .pill { border: 1px solid var(--border); color: var(--text); }
+    .priority-high { border-color: #B8828B; color: #D5A5AD; }
+    .priority-medium, .status-in-progress { border-color: #A49375; color: #C5B99F; }
+    .priority-low, .status-resolved { border-color: #6E9B91; color: #9FBCB5; }
   </style>
 </head>
 <body>
@@ -1043,7 +1001,7 @@
     const adminAddPriorityBtn = document.getElementById("adminAddPriorityBtn");
     const adminAddStatusBtn = document.getElementById("adminAddStatusBtn");
 
-    const chartColors = ["#e10600", "#ffb300", "#00c853", "#2d7ff9", "#9c27b0", "#ff6f61", "#26c6da", "#8bc34a"];
+    const chartColors = ["#729BD8", "#94A3B8", "#5276AB", "#A7BFDF", "#45638F", "#7D90AE", "#5F82B5", "#C2CFE0"];
 
     function makeId() {
       return Date.now().toString() + Math.random().toString(16).slice(2);
@@ -1575,7 +1533,7 @@
       const resolvedData = data.filter(item => item.completedCount > 0);
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#ffffff";
+      ctx.fillStyle = "#E2E8F0";
 
       if (resolvedData.length === 0) {
         ctx.font = "16px Arial";
@@ -1590,7 +1548,7 @@
       const barGap = resolvedData.length > 1 ? 16 : 0;
       const barWidth = Math.max(28, (chartWidth - (resolvedData.length - 1) * barGap) / resolvedData.length);
 
-      ctx.strokeStyle = "#666";
+      ctx.strokeStyle = "#263650";
       ctx.beginPath();
       ctx.moveTo(padding.left, padding.top);
       ctx.lineTo(padding.left, padding.top + chartHeight);
@@ -1605,7 +1563,7 @@
         ctx.fillStyle = chartColors[index % chartColors.length];
         ctx.fillRect(x, y, barWidth, barHeight);
 
-        ctx.fillStyle = "#fff";
+        ctx.fillStyle = "#E2E8F0";
         ctx.font = "12px Arial";
         ctx.textAlign = "center";
         ctx.fillText(String(item.completedCount), x + barWidth / 2, y - 8);
@@ -1628,7 +1586,7 @@
       pieLegend.innerHTML = "";
 
       if (resolvedData.length === 0) {
-        ctx.fillStyle = "#ffffff";
+        ctx.fillStyle = "#E2E8F0";
         ctx.font = "16px Arial";
         ctx.fillText("No completed tickets yet.", 20, 40);
         return;
