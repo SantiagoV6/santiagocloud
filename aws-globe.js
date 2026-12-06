@@ -123,13 +123,13 @@ function initializeRegionGlobe(globe) {
   canvas.height = 454 * scale;
   context.scale(scale, scale);
   const ocean = context.createRadialGradient(210, 135, 18, centerX, centerY, radius + 30);
-  ocean.addColorStop(0, "#f0fffa");
-  ocean.addColorStop(.65, "#a2dfd8");
-  ocean.addColorStop(1, "#53a9b1");
+  ocean.addColorStop(0, "#131F33");
+  ocean.addColorStop(.65, "#0D1628");
+  ocean.addColorStop(1, "#080B12");
   const glow = context.createRadialGradient(0, 0, 1, 0, 0, 13);
-  glow.addColorStop(0, "#ffd07e");
-  glow.addColorStop(.3, "#fd8c26cc");
-  glow.addColorStop(1, "#ea651500");
+  glow.addColorStop(0, "#729BD8");
+  glow.addColorStop(.3, "#729BD866");
+  glow.addColorStop(1, "#729BD800");
 
   let longitude = -48 * radians;
   let selected;
@@ -157,7 +157,7 @@ function initializeRegionGlobe(globe) {
     context.arc(centerX, centerY, radius, 0, Math.PI * 2);
     context.fillStyle = ocean;
     context.fill();
-    context.strokeStyle = "#4e9da4";
+    context.strokeStyle = "#263650";
     context.lineWidth = 1.5;
     context.stroke();
 
@@ -169,7 +169,7 @@ function initializeRegionGlobe(globe) {
       context.moveTo(point.x + size, point.y);
       context.arc(point.x, point.y, size, 0, Math.PI * 2);
     }
-    context.fillStyle = "#196c73aa";
+    context.fillStyle = "#729BD8AA";
     context.fill();
 
     hotspots = regions.map(region => ({ region, ...project(region.position) })).filter(point => point.depth > .025);
@@ -180,9 +180,9 @@ function initializeRegionGlobe(globe) {
       context.fillRect(-13, -13, 26, 26);
       context.beginPath();
       context.arc(0, 0, region === selected ? 5 : 3, 0, Math.PI * 2);
-      context.fillStyle = "#a9430e";
+      context.fillStyle = "#729BD8";
       context.fill();
-      context.strokeStyle = "#fff1c6";
+      context.strokeStyle = "#E2E8F0";
       context.lineWidth = 1;
       context.stroke();
       context.restore();
@@ -208,13 +208,13 @@ function initializeRegionGlobe(globe) {
       context.beginPath();
       context.moveTo(x, y);
       context.lineTo(x < centerX ? left + width : left, top + 28);
-      context.strokeStyle = "#a44b1b";
+      context.strokeStyle = "#729BD8";
       context.stroke();
-      context.fillStyle = "#f3fffbea";
+      context.fillStyle = "#131F33F2";
       context.fillRect(left, top, width, 44);
-      context.strokeStyle = "#b86835";
+      context.strokeStyle = "#263650";
       context.strokeRect(left, top, width, 44);
-      context.fillStyle = "#153e43";
+      context.fillStyle = "#E2E8F0";
       context.fillText(first, left + 9, top + 18);
       context.font = "13px system-ui, sans-serif";
       context.fillText(region.country, left + 9, top + 36);
