@@ -6,6 +6,29 @@
     <meta name="description" content="Santiago’s cloud engineering and cybersecurity portfolio, featuring infrastructure projects and application development.">
     <title>Santiago Cloud | Cloud Engineering &amp; Cybersecurity</title>
     <link rel="stylesheet" href="./portfolio.css">
+    <style>
+      .home-profile {
+        position: relative;
+        display: grid;
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .home-profile > section {
+        box-sizing: border-box;
+        width: min(100%, 44rem);
+      }
+
+      .home-profile > section:first-child {
+        padding: 1rem 0;
+        background: var(--surface-solid);
+      }
+
+      .home-profile h2, .home-profile ul { margin-top: 0; }
+      .home-profile p, .home-profile ul { margin-bottom: 0; }
+      .home-profile ul { padding-left: 1.3em; line-height: 1.6; }
+      .home-profile li + li { margin-top: .5em; }
+    </style>
   </head>
   <body class="homepage">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -32,6 +55,19 @@
             <p>I use this portfolio to share what I build and the decisions behind it, from managing Apple devices with Jamf to building infrastructure as code.</p>
           </div>
           <img class="hero-portrait" src="./assets/santiago-portrait.jpg" width="448" height="448" alt="Portrait of Santiago">
+        </div>
+        <div class="container home-profile">
+          <section aria-labelledby="about-me-title">
+            <h2 id="about-me-title">About Me</h2>
+            <p>I like figuring out why something broke and leaving it easier for the next person to run. Whether I’m onboarding a device, fixing an access issue, or working on cloud infrastructure, I trace the cause, test the fix, and write down what worked.</p>
+          </section>
+          <section class="section-card" aria-labelledby="achievements-title">
+            <h2 id="achievements-title">Achievements</h2>
+            <ul>
+              <li>I manage 150+ Apple devices with Jamf Pro, Jamf Now, and Apple Business Manager.</li>
+              <li>As an IT supervisor, I provision devices, maintain their management policies, and manage secure access.</li>
+            </ul>
+          </section>
         </div>
         <div class="container globe-panel">
           <section class="globe-panel-content" aria-labelledby="aws-globe-title">
