@@ -10,7 +10,6 @@
       .home-profile {
         position: relative;
         display: grid;
-        gap: 1rem;
         margin-bottom: 2rem;
       }
 
@@ -19,13 +18,8 @@
         width: min(100%, 44rem);
       }
 
-      .home-profile > section:first-child {
-        padding: 1rem 0;
-        background: var(--surface-solid);
-      }
-
       .home-profile h2, .home-profile ul { margin-top: 0; }
-      .home-profile p, .home-profile ul { margin-bottom: 0; }
+      .home-profile ul { margin-bottom: 0; }
       .home-profile ul { padding-left: 1.3em; line-height: 1.6; }
       .home-profile li + li { margin-top: .5em; }
     </style>
@@ -57,10 +51,6 @@
           <img class="hero-portrait" src="./assets/santiago-portrait.jpg" width="448" height="448" alt="Portrait of Santiago">
         </div>
         <div class="container home-profile">
-          <section aria-labelledby="about-me-title">
-            <h2 id="about-me-title">About Me</h2>
-            <p>I like figuring out why something broke and leaving it easier for the next person to run. Whether I’m onboarding a device, fixing an access issue, or working on cloud infrastructure, I trace the cause, test the fix, and write down what worked.</p>
-          </section>
           <section class="section-card" aria-labelledby="achievements-title">
             <h2 id="achievements-title">Achievements</h2>
             <ul>
