@@ -52,3 +52,15 @@ window.addEventListener("scroll", requestAccentUpdate, { passive: true });
 window.addEventListener("resize", requestAccentUpdate);
 motionPreference.addEventListener("change", requestAccentUpdate);
 requestAccentUpdate();
+
+// Open archived résumé and certification links at their new home.
+function openLinkedDisclosure() {
+  const disclosure = document.getElementById(window.location.hash.slice(1));
+  if (disclosure instanceof HTMLDetailsElement && disclosure.classList.contains("home-disclosure")) {
+    disclosure.open = true;
+    disclosure.scrollIntoView({ block: "start" });
+  }
+}
+
+openLinkedDisclosure();
+window.addEventListener("hashchange", openLinkedDisclosure);

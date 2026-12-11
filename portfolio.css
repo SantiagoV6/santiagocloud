@@ -739,3 +739,62 @@ footer {
   .homepage .hero .globe-source { font-size: .79rem; }
   .globe-map canvas { left: 66%; width: clamp(530px, 122vw, 700px); }
 }
+
+/* Homepage résumé and certifications disclosures */
+#about, .home-disclosure {
+  scroll-margin-top: 96px;
+}
+
+.home-credentials {
+  padding-block: 12px 56px;
+}
+
+.home-disclosure {
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface-solid);
+}
+
+.home-disclosure summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  border-radius: inherit;
+}
+
+.home-disclosure summary::-webkit-details-marker {
+  display: none;
+}
+
+.home-disclosure summary::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border: solid var(--accent-2);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.home-disclosure[open] summary::after {
+  transform: rotate(225deg);
+}
+
+.home-disclosure-content {
+  padding: 0 20px 16px;
+  color: var(--muted);
+}
+
+.home-disclosure-content :is(h3, strong) {
+  color: var(--text);
+}
+
+.home-disclosure-content :last-child {
+  margin-bottom: 0;
+}
