@@ -25,6 +25,11 @@
       .topics svg { width: 100%; fill: none; stroke: #73baff; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
       .topics .category { color: #86c2ff; font-size: .88rem; font-weight: 600; }
       .topics h2 { margin: .25rem 0; color: #eef4ff; font-size: clamp(1.1rem, 2.5vw, 1.5rem); line-height: 1.3; }
+      .topics li:has(.published-link) { position: relative; }
+      .published-link { color: inherit; text-decoration: none; }
+      .published-link::after { content: ""; position: absolute; inset: 0; border-radius: 1rem; }
+      .published-link:focus-visible::after { outline: 3px solid #a5d6ff; }
+      .published-link:hover { text-decoration: underline; }
       .topics small { color: #acbbcf; }
     </style>
   </head>
@@ -56,8 +61,8 @@
           <svg aria-hidden="true" viewBox="0 0 32 36"><use href="#document-icon"></use></svg>
           <div>
             <span class="category">Identity &amp; access</span>
-            <h2>Least-Privilege IAM in Google Workspace and Slack</h2>
-            <small>In progress</small>
+            <h2><a class="published-link" href="./securing-enterprise-identities/">Least-Privilege IAM in Google Workspace and Slack</a></h2>
+            <small>Read article →</small>
           </div>
         </li>
         <li>
