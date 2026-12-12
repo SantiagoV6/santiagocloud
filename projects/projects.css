@@ -1,0 +1,36 @@
+.project-index, .project-detail {
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+body:has(.project-index), body:has(.project-detail) { background: #080f20; }
+.project-index { max-width: 65rem; }
+.project-index h1, .project-detail h1 { margin: 0; font-size: clamp(2.25rem, 5vw, 3.5rem); }
+.subtitle { margin: .4rem 0 2rem; color: #b1c2dc; font-size: 1.2rem; }
+.project-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.9rem, 2vw, 1.5rem); }
+.project-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  aspect-ratio: 1;
+  padding: clamp(.9rem, 2vw, 1.75rem);
+  border: 1px solid #284267;
+  border-radius: 1.25rem;
+  background: linear-gradient(145deg, rgb(25 48 79 / 88%), rgb(13 29 51 / 84%));
+  text-align: center;
+  color: #eef5ff;
+  text-decoration: none;
+  transition: transform .16s, box-shadow .16s, border-color .16s;
+}
+.project-tile svg { width: clamp(2.5rem, 5vw, 4rem); height: auto; fill: none; stroke: #70b7ff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.project-tile h2 { margin: .3rem 0 0; font-size: clamp(1.1rem, 2vw, 1.5rem); line-height: 1.2; text-wrap: balance; }
+.stack { color: #b0c2d9; font-size: .95rem; }
+.arrow { position: absolute; bottom: .8rem; right: 1rem; color: #83b9ec; }
+.project-tile:hover, .project-tile:focus-visible { transform: translateY(-3px); border-color: #70b7ff; box-shadow: 0 6px 24px rgb(45 129 223 / 24%); }
+.project-tile:focus-visible { outline: 3px solid #a7d4ff; outline-offset: 3px; }
+.project-detail { max-width: 48rem; line-height: 1.7; }
+.project-detail h1 { margin-top: 1rem; }
+@media (max-width: 900px) { .project-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .project-tiles { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .project-tile { transition: none; } .project-tile:hover, .project-tile:focus-visible { transform: none; } }

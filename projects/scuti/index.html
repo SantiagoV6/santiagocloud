@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Applications, cloud infrastructure, and security-focused engineering work.">
+    <title>Scuti — Serverless Media Platform | Santiago Cloud</title>
+    <link rel="stylesheet" href="../../portfolio.css">
+    <link rel="stylesheet" href="../projects.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="topbar">
+      <div class="container nav">
+        <a class="brand" href="../../">Santiago Cloud</a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="../../">Home</a>
+          <a href="../../projects/" aria-current="location">Projects</a>
+          <a href="../../technical-articles/">Technical Articles</a>
+          <a href="../../contact/">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main class="container project-detail" id="main">
+      <a href="../">← All projects</a>
+      <h1>Scuti — Serverless Media Platform</h1>
+      <p class="stack">Lambda · DynamoDB · API Gateway</p>
+      <p>Scuti is a planned private photo-sharing application. The proposed stack uses API Gateway for album requests, Lambda for application logic, and DynamoDB for album metadata.</p>
+        <figure class="flow-figure" data-reveal>
+          <figcaption>Planned photo sharing flow</figcaption>
+          <ol class="project-flow">
+            <li><strong>Upload photos</strong><small>Validate files and remove location data.</small></li>
+            <li><strong>Store a private album</strong><small>Keep images in private object storage.</small></li>
+            <li><strong>Share a read-only link</strong><small>Check access on every request and support revocation.</small></li>
+          </ol>
+        </figure>
+        <h3>First release</h3>
+        <ul>
+          <li>Create an album, upload photos, and view thumbnails on a phone or desktop.</li>
+          <li>Share a read-only album link and revoke it when access should end.</li>
+          <li>Delete individual photos or an entire album.</li>
+        </ul>
+        <h3>Engineering scope</h3>
+        <p>Use private object storage, validate uploads, strip location metadata from shared images, and enforce access checks on each request. Verify that one account cannot read another account’s private albums and that revoked links stop granting access. Use infrastructure as code and measure upload failures, storage costs, and album load times during a small beta.</p>
+
+    </main>
+    <footer>
+      <div class="container">© 2026 Santiago Cloud</div>
+    </footer>
+    <script src="../../portfolio-motion.js" defer></script>
+  </body>
+</html>
