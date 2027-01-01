@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b111c"><title>California Environmental Monitor | Santiago Cloud</title>
+<link rel="stylesheet" href="./vendor/leaflet/leaflet.css"><link rel="stylesheet" href="./style.css">
+<script src="./vendor/leaflet/leaflet.js" defer></script><script src="./feeds.js" defer></script><script src="./app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5 23L12 10L17 18L22 13L28 23H5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 27H28M22 5v4M20 7h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div><strong>CALIFORNIA</strong><span>Environmental Monitor</span></div></div>
+  <div class="top-status"><span id="connection" class="status loading"><i></i> Connecting</span><span id="clock"></span></div>
+</header>
+<main>
+  <nav class="project-links" aria-label="Project navigation">
+    <a href="../">← All projects</a>
+    <a class="outline-button small" href="./california-monitor.zip" download>Download Application</a>
+  </nav>
+  <section class="intro"><div><div class="eyebrow">STATEWIDE CONDITIONS</div><h1>California at a glance<span>.</span></h1><p>Current environmental conditions across all 58 counties.</p></div><button id="refresh" class="outline-button" type="button">↻ &nbsp; Reload data</button></section>
+  <section class="stats" aria-label="Statewide summary">
+    <article class="stat"><div class="stat-top"><span>AVG. TEMPERATURE</span><span class="metric-icon warm">°</span></div><strong id="avg-temp">—</strong><p id="temp-range">County sample average</p></article>
+    <article class="stat"><div class="stat-top"><span>AVG. HUMIDITY</span><span class="metric-icon cyan">%</span></div><strong id="avg-humidity">—</strong><p>Relative humidity</p></article>
+    <article class="stat"><div class="stat-top"><span>MAX. WIND</span><span class="metric-icon violet">↝</span></div><strong id="max-wind">—</strong><p id="wind-county">Highest county sample</p></article>
+    <article class="stat"><div class="stat-top"><span>WEATHER ALERTS</span><span class="metric-icon amber">!</span></div><strong id="alert-count">—</strong><p id="alert-summary">National Weather Service</p></article>
+  </section>
+  <section class="workspace" aria-label="County weather explorer">
+    <article class="map-panel panel">
+      <div class="panel-header"><div><h2>County conditions</h2><p>Choose a layer or select a county to inspect.</p></div><button class="outline-button small" id="reset-map" type="button">⌖ Reset view</button></div>
+      <div class="layer-bar" role="group" aria-label="Map layer">
+        <button data-layer="temperature_2m" class="active" aria-pressed="true">Temperature</button>
+        <button data-layer="relative_humidity_2m" aria-pressed="false">Humidity</button>
+        <button data-layer="wind_speed_10m" aria-pressed="false">Wind</button>
+        <button data-layer="precipitation" aria-pressed="false">Precipitation</button>
+        <button data-layer="snowfall">Snowfall</button><button data-layer="snow_depth">Snow Depth</button><button data-layer="us_aqi" aria-pressed="false">Air quality</button>
+      </div>
+      <div class="map-wrap"><div id="map" aria-label="Interactive map of California counties"></div><div id="legend" class="legend"></div><div class="map-note" id="map-note">Point estimates · not county-wide averages</div></div>
+      <div class="map-footer"><span id="coverage">Loading county data…</span><span id="map-source">Open-Meteo</span></div>
+      <div class="county-list"><div class="list-header"><h3>County readings</h3><span id="list-unit"></span></div><div id="county-list" class="list-scroll"></div></div>
+    </article>
+    <aside class="side-panel panel">
+      <div class="panel-header"><div><h2>County explorer</h2><p>Current conditions and seven-day outlook.</p></div></div>
+      <div class="selector"><label for="county-select">SELECT COUNTY</label><select id="county-select" aria-label="Select county"><option>Loading counties…</option></select></div>
+      <div id="county-detail" class="county-detail" aria-live="polite"><p>Loading conditions…</p></div>
+      <section id="forecast" aria-label="Seven-day forecast"></section>
+    </aside>
+  </section>
+  <section class="panel alerts-panel"><div class="panel-header"><div><h2>Active weather alerts</h2><p>Official statewide alerts from the National Weather Service.</p></div><a class="outline-button small" href="https://www.weather.gov/" target="_blank" rel="noopener noreferrer">NWS ↗</a></div><div id="alert-list" aria-live="polite" class="alert-list"><p>Retrieving alerts…</p></div></section>
+  <details class="project-info">
+    <summary>About this project · Python · Docker · REST APIs</summary>
+    <p>Each county’s color represents a sample point. Conditions can vary within a county, especially between the coast and inland valleys.</p>
+    <p>This page requests weather and air quality readings from Open-Meteo and alerts from the National Weather Service directly in your browser. Leaflet draws the map using bundled county boundaries.</p>
+    <p>The ZIP includes the self-hosted Python server, Docker Compose configuration, installation guide and tests. The server collects readings and alerts for the dashboard through its own snapshot API.</p>
+  </details>
+  <footer><div><strong>California Environmental Monitor</strong><p>Informational dashboard only. Follow official guidance for safety decisions.</p></div><div class="sources"><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Weather: Open-Meteo</a><a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noopener noreferrer">AQI: Open-Meteo / CAMS</a><a href="https://www.weather.gov/" target="_blank" rel="noopener noreferrer">Alerts: NWS</a></div></footer>
+</main>
+</body></html>
